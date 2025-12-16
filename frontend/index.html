@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <title>Курсова: REST vs GraphQL</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+    <header class="app-header">
+        <h1>Курсова робота: REST vs GraphQL</h1>
+        <p>Доступ до однієї бази PostgreSQL двома підходами</p>
+    </header>
+
+    <nav class="tabs">
+        <button id="tabRest" class="tab active">REST API</button>
+        <button id="tabGraph" class="tab">GraphQL API</button>
+    </nav>
+
+    <main class="app-main">
+        <!-- REST ПАНЕЛЬ -->
+        <section id="restSection" class="panel">
+            <h2>REST API (Express)</h2>
+
+            <div class="panel-grid">
+                <div class="card">
+                    <h3>Отримати список фільмів</h3>
+                    <div class="field-row">
+                        <label for="restLimit">Кількість записів:</label>
+                        <input id="restLimit" type="number" min="1" max="200" placeholder="50" />
+                    </div>
+                    <button id="btnRestGetAll" class="btn primary">
+                        GET /movies
+                    </button>
+                    <p class="hint">
+                        Запит: <code>GET http://localhost:3000/movies?limit=N</code>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Отримати фільм за ID</h3>
+                    <div class="field-row">
+                        <label for="restMovieId">ID фільму:</label>
+                        <input id="restMovieId" type="number" min="1" placeholder="1" />
+                    </div>
+                    <button id="btnRestGetById" class="btn primary">
+                        GET /movies/:id
+                    </button>
+                    <p class="hint">
+                        Запит: <code>GET http://localhost:3000/movies/ID</code>
+                    </p>
+                </div>
+            </div>
+
+            <div class="output-wrapper">
+                <div class="output-header">
+                    <span>Відповідь REST</span>
+                    <span id="restStatus" class="status"></span>
+                </div>
+                <pre id="restOutput" class="output"></pre>
+            </div>
+        </section>
+
+        <!-- GRAPHQL ПАНЕЛЬ -->
+        <section id="graphSection" class="panel hidden">
+            <h2>GraphQL API (Apollo Server)</h2>
+
+            <div class="panel-grid">
+                <div class="card">
+                    <h3>Отримання даних про фільм</h3>
+                    <div class="field-row">
+                        <label for="graphMovieSelect">Фільм:</label>
+                        <select id="graphMovieSelect"></select>
+                    </div>
+
+                    <div class="buttons-row">
+                        <button id="btnGraphMovie" class="btn primary">
+                            Тільки фільм
+                        </button>
+                        <button id="btnGraphMovieRatings" class="btn secondary">
+                            Фільм + рейтинги
+                        </button>
+                    </div>
+
+                    <p class="hint">
+                        Один запит → лише потрібні поля (title, overview, ratings тощо).
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Додати рейтинг (mutation)</h3>
+                    <div class="field-row">
+                        <label for="addMovieSelect">Фільм:</label>
+                        <select id="addMovieSelect"></select>
+                    </div>
+
+                    <div class="field-row">
+                        <label for="addRatingValue">Оцінка (0–5):</label>
+                        <input
+                            id="addRatingValue"
+                            type="number"
+                            min="0"
+                            max="5"
+                            step="0.5"
+                            placeholder="4.5"
+                        />
+                    </div>
+
+                    <button id="btnAddRating" class="btn primary">
+                        Відправити mutation
+                    </button>
+
+                    <p class="hint">
+                        <code>mutation addRating(movie_id, rating)</code><br/>
+                        У базі зберігається timestamp, а на клієнті ми одразу бачимо відповідь.
+                    </p>
+                </div>
+            </div>
+
+            <div class="output-wrapper">
+                <div class="output-header">
+                    <span>Відповідь GraphQL</span>
+                    <span id="graphStatus" class="status"></span>
+                </div>
+                <pre id="graphOutput" class="output"></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Єдина база PostgreSQL → два стилі доступу: REST та GraphQL</p>
+    </footer>
+</div>
+
+
+<div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <span>Виконується запит...</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
